@@ -67,7 +67,7 @@ python3 scripts/wa.py signature --secret "$APP_SECRET" --body-file captured.json
 24 hours of the customer's **last inbound message**. Your own replies do not extend it.
 Outside the window only an approved template goes through, and the customer's reply to
 that template opens a new window. Reminders, follow-ups and "your appointment is
-tomorrow" all live outside the window by definition, so they must be templates approved
+tomorrow" usually go out after the window has closed, so they must be templates approved
 in advance.
 
 ```bash

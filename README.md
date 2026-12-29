@@ -1,34 +1,16 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="WhatsApp Receptionist Builder: an Agent Skill for building an AI appointment booking assistant on the WhatsApp Cloud API" src="assets/hero-dark.svg" width="100%">
-  </picture>
-</p>
+<p><a href="#install"><picture><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Build your WhatsApp receptionist. An assembly leaflet in two steps shows how to put a reception bell together. The real pink bell and a screwdriver are next to it."></picture></a></p>
 
-<h1 align="center">WhatsApp Receptionist Builder</h1>
+# Build a WhatsApp AI receptionist
 
-<p align="center"><b>Build an AI receptionist on the WhatsApp Cloud API that books real appointments: webhook signature over the raw body, the 24-hour customer service window, idempotency against Meta retries, and double-booking prevention at the database.</b></p>
+A skill that teaches your AI coding agent to build an assistant that answers customers on WhatsApp and books their appointments. It knows the four mistakes that make these bots answer twice, book twice or go silent.
 
-<p align="center">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-2ea44f.svg"></a>
-  <img alt="Python 3.8+" src="https://img.shields.io/badge/python-3.8%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-6E56CF">
-  <img alt="No network calls" src="https://img.shields.io/badge/network-never-8f9bb8">
-  <img alt="32 tests" src="https://img.shields.io/badge/tests-32%20passing-2ea44f">
-</p>
+<p><picture><source media="(max-width: 767px)" srcset=".github/steps-phone.webp"><img src=".github/steps.webp" width="100%" alt="Three steps: A customer writes on WhatsApp. Your code checks that the message is real, and new. The database books the slot once, even if two people ask together."></picture></p>
 
-<p align="center">
-  <code>npx skills add Hiberius/whatsapp-receptionist-builder</code>
-</p>
+```bash
+npx skills add Hiberius/whatsapp-receptionist-builder
+```
 
-<p align="center">
-  <sub>Works with Claude Code, Claude Desktop, Codex, Cursor, Windsurf, OpenClaw and
-  anything else that reads a <code>SKILL.md</code>.</sub>
-</p>
-
----
-
+Works with Claude Code, Claude Desktop, Codex, Cursor and any agent that reads a `SKILL.md`. Python 3.8 or later, no dependencies, no network calls, 31 tests, MIT.
 
 ## The four traps
 
@@ -36,8 +18,8 @@
 never matches. It presents as a wrong secret, and it is not.
 
 **2. The 24-hour window closes on the customer's last message.** Your replies do not
-extend it. Every reminder and follow-up you send on a schedule is outside it by
-definition, so it must be a template approved in advance.
+extend it. A reminder sent the next day is outside it, so it must be a template
+approved in advance.
 
 **3. Meta retries.** On timeouts too. Without an idempotency table on the message id, one
 customer gets two answers and, if the first one booked, two appointments.
@@ -53,22 +35,14 @@ millisecond. No application-level check wins that; a database exclusion constrai
 | `window` | Whether you may send free-form or need an approved template, and how long you have |
 | `payload` | Realistic webhook bodies: text, voice note, image, button, delivery status. Reuse a `wamid` and you have an idempotency test |
 
-
 ## How it works inside
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/diagram-light.svg">
-    <img alt="How a WhatsApp receptionist works inside: webhook verifies and enqueues, the worker decides, the outbox sends with retries" src="assets/diagram-dark.svg" width="100%">
-  </picture>
-</p>
-
+<p><picture><source media="(max-width: 767px)" srcset=".github/how-phone.webp"><img src=".github/how.webp" width="100%" alt="Accept in under a second, decide afterwards: meta webhook, verify signature, seen this wamid?, enqueue, return 200, worker, exclude overlap, outbox, human handoff"></picture></p>
 
 ## Tools that work without a phone number
 
 ```bash
-python3 scripts/wa.py window --last-inbound 2026-09-08T09:12:00Z
+python3 scripts/wa.py window --last-inbound 2026-09-08T09:12:00Z --now 2026-09-08T15:00:00Z
 ```
 
 ```
@@ -105,7 +79,7 @@ load it fires regularly and the customer should never see a stack trace.
 ## A working implementation
 
 [whatsapp-receptionist](https://github.com/Hiberius/whatsapp-receptionist) is the full
-thing: Next.js, Supabase, multi-tenant, GDPR-first, 544 unit tests and 56 E2E tests, MIT.
+thing: Next.js, Supabase, multi-tenant, GDPR-first, 1,057 unit tests and 48 browser tests, MIT.
 This skill is the reasoning behind it, usable on any stack.
 
 ## Not for
@@ -113,47 +87,44 @@ This skill is the reasoning behind it, usable on any stack.
 Marketing broadcasts, unofficial WhatsApp clients, or scraping. Those get numbers banned.
 The Cloud API is the only path that survives contact with a real business.
 
+## Install
 
-## Documentation
+One skill:
 
-- [`SKILL.md`](SKILL.md) — the skill itself, what the agent reads
-- [`references/architecture.md`](references/architecture.md) — webhook, idempotency, outbox, retries, escalation, what to monitor
-- [`references/whatsapp-api-traps.md`](references/whatsapp-api-traps.md) — the window, templates, media ids, opt-out, quality rating, delivery statuses
-- [`references/booking-correctness.md`](references/booking-correctness.md) — the exclusion constraint, availability subtraction, timezones and DST, Google Calendar
-- [`references/gdpr-and-data.md`](references/gdpr-and-data.md) — retention, PII redaction, Art. 15 and 17, tenant isolation, credentials
+```bash
+npx skills add Hiberius/whatsapp-receptionist-builder
+```
 
-
-## Related skills
-
-- **[ad-comment-moderation](https://github.com/Hiberius/ad-comment-moderation)** — the other half of a Meta presence: what happens under the ad
-- **[always-on-agent](https://github.com/Hiberius/always-on-agent)** — the same queue and approval thinking, on your own machine
-- **[invisible-text-forensics](https://github.com/Hiberius/invisible-text-forensics)** — an inbound message is attacker-controlled text
-
-All ten in one install:
+Or all ten, from inside Claude Code:
 
 ```
 /plugin marketplace add Hiberius/hiberius-skills
 ```
 
+## Documentation
 
-## Work with me
+- [`SKILL.md`](SKILL.md): the skill itself, what the agent reads
+- [`references/architecture.md`](references/architecture.md): webhook, idempotency, outbox, retries, escalation, what to monitor
+- [`references/whatsapp-api-traps.md`](references/whatsapp-api-traps.md): the window, templates, media ids, opt-out, quality rating, delivery statuses
+- [`references/booking-correctness.md`](references/booking-correctness.md): the exclusion constraint, availability subtraction, timezones and DST, Google Calendar
+- [`references/gdpr-and-data.md`](references/gdpr-and-data.md): retention, PII redaction, Art. 15 and 17, tenant isolation, credentials
 
-I build the systems these skills came out of: performance marketing infrastructure,
-lead pipelines, ad account tooling, internal automation, and products on the Cloudflare
-edge stack. If you need something like this built properly, I take on freelance and
-contract work.
+## Related skills
 
-**[Christian Calabro — github.com/Hiberius](https://github.com/Hiberius)**
+- **[ad-comment-moderation](https://github.com/Hiberius/ad-comment-moderation)**: the other half of a Meta presence: what happens under the ad
+- **[always-on-agent](https://github.com/Hiberius/always-on-agent)**: the same queue and approval thinking, on your own machine
+- **[invisible-text-forensics](https://github.com/Hiberius/invisible-text-forensics)**: an inbound message is attacker-controlled text
 
-Performance marketing · media buying · TypeScript · Cloudflare Workers · Next.js · Python
+## Who makes this
 
----
+[Generation L](https://generationl.agency/?utm_source=github&utm_campaign=whatsapp-receptionist-builder) is a lead generation agency in València, run by Christian Calabrò, in design and marketing since 2009. We draw the ads, build the pages and write the code. The finished version is [whatsapp-receptionist](https://github.com/Hiberius/whatsapp-receptionist): if you want it running in your clinic, salon or studio, we install it.
+
+**[Get a proposal](https://generationl.agency/get-a-proposal?utm_source=github&utm_campaign=whatsapp-receptionist-builder)** or write to [christian@generationl.agency](mailto:christian@generationl.agency). Christian answers.
 
 ## Contributing
 
-Issues and pull requests welcome. The rule for a change to the skill itself: it has to
-be something you learned by getting it wrong once, not something you read in the docs.
+Issues and pull requests are welcome.
 
 ## License
 
-MIT. No network calls, no telemetry, no dependencies.
+MIT.
